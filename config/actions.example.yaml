@@ -1,0 +1,35 @@
+# Structured safety policy. Gameplay preferences belong in preferences.md.
+schema_version: 1
+
+inventory_mutations:
+  enabled: false
+
+  locking:
+    enabled: false
+    mode: on_explicit_request
+    minimum_grade: "5/5"
+    require_s_tier: true
+    allow_4_of_5: false
+    verify_after: true
+
+  movement:
+    enabled: false
+    mode: on_explicit_request
+    destination: vault
+    minimum_grade: "5/5"
+    verify_after: true
+
+  deletion:
+    enabled: false
+    require_explicit_confirmation: true
+
+armor_triage:
+  enabled: false
+  mode: on_explicit_request
+  quick_storage_rule: null
+
+hard_blocks:
+  delete_crafted: true
+  delete_exotic: true
+  delete_locked: true
+  unlock_items: true

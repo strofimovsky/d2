@@ -1,0 +1,4 @@
+interface:
+  display_name: "Destiny Rolls"
+  short_description: "Assess complete Destiny weapon rolls safely"
+  default_prompt: "Use $destiny-rolls for the permanent Monument of Triumph 9.7.0 sandbox. Load my natural-language player preferences and separate structured action policy, fetch fresh inventory, inspect every ItemReusablePlugs selectable perk, validate exact weapon hashes with current manifest and light.gg data, grade all five roll dimensions, and apply only permitted inventory actions."

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+config.json
+secrets.json
+reports/
+config/preferences.local.yaml
+config/preferences.local.md
+config/actions.local.yaml
+private/*
+!private/README.md
