@@ -32,8 +32,11 @@ For every assessment:
 8. Discover the masterwork by resolved plug name such as `Tier N: Range` or
    `Masterworked: Stability`; never hard-code its socket index.
 9. Confirm the exact weapon revision by item hash.
-10. Check that exact hash on light.gg and Monument-era sandbox/acquisition sources.
-11. Evaluate every valid trait combination, not only the selected pair.
+10. Establish current perk mechanics and sandbox context from current sources.
+11. Independently evaluate every valid combination, not only the selected pair,
+    and assign a provisional grade.
+12. Check that exact hash on light.gg as an important independent signal.
+13. Reconcile any disagreement by revisiting mechanics, synergy, and player fit.
 
 Use the bundled inspector:
 
@@ -47,6 +50,31 @@ python3 scripts/inspect_rolls.py all --location vault --search Prosecutor
 Do not make a final keep/shred/lock decision when `assessmentReady` is false.
 Record every option count. A confirmed one-option Monument socket may be valid;
 an absent reusable-plug entry is not.
+
+## Independent Reasoning Pass
+
+Complete this pass before consulting popularity, wishlists, or theorycrafter
+picks. The recommendation must remain defensible without them.
+
+1. **Current role:** identify the frame, archetype, RPM, element, stat baseline,
+   realistic engagement/content role, and current viability.
+2. **Perk mechanics:** establish each relevant perk's trigger, effect, duration,
+   likely uptime, dependency, and opportunity cost in the current sandbox.
+3. **Combination synergy:** optimize every selectable pairing. Explain whether
+   the two traits compound, cover different needs, overlap wastefully, or have
+   conflicting activation patterns.
+4. **Whole-roll support:** explain how barrel/string, magazine/battery, and
+   masterwork affect the trait pair and role. Range, recoil, stability, handling,
+   ammo, charge time, and damage must be judged as a system.
+5. **Build and player fit:** account for subclass, verbs, Exotic, activity,
+   artifact, team role, input method, ease of use, forgiveness, and setup
+   tolerance. Element matching alone is not build synergy.
+6. **Tradeoff:** identify what the roll gives up and compare it with the best
+   alternative combination available on that instance or for that role.
+
+Only then assign the provisional five-part grade. A strong explanation names the
+role, the trait interaction and uptime, the contribution of support columns and
+masterwork, and the fit for this player or build.
 
 ## Strict Five-Part Grade
 
@@ -73,7 +101,7 @@ for the stated role and input method.
 ```text
 S-tier 5/5 PvP - WEAPON
 Best selectable roll: BARREL / MAG / TRAIT 1 / TRAIT 2 / MASTERWORK
-Why: concise explanation of all five choices and the weapon's current role.
+Why: role; perk interaction and uptime; support columns/MW; build and player fit.
 Locked: verified true | not changed by action policy
 ```
 
@@ -139,19 +167,32 @@ penalize swaps and narrow activation windows.
 
 ## Light.gg Use
 
+light.gg is an important independent signal after the reasoning pass, not a
+fallback and not a substitute for analysis. Use it to test the provisional
+conclusion against theorycrafter picks, real equipped combinations, individual
+perk/masterwork popularity, and sample size.
+
 Open the exact page:
 
 ```text
 https://www.light.gg/db/items/ITEM_HASH/
 ```
 
-Record mode-specific theorycrafter picks, popular combinations and percentages,
-individual perks, masterwork popularity, and sample size when available.
-Popularity is a secondary signal, not proof of a 5/5.
+For a named or small-scope assessment, check every rated weapon. For bulk
+cleanup, check every provisional keeper plus uncertain or surprising
+rejections. Confirm the exact hash and Monument revision.
+
+Agreement increases confidence. Disagreement triggers a second mechanics and
+build-fit pass because it may expose an overlooked interaction. It does not
+automatically change the grade: popularity may reflect availability, curated
+rolls, mixed PvP/PvE usage, novelty, stale populations, or a small sample. Any
+grade change must be justified by the resulting gameplay analysis, never merely
+by a percentage or theorycrafter icon.
 
 Plain retrieval often returns HTTP 402. Use a rendered Chrome or Codex Browser
-session and inspect the public page. If both paths fail, state that light.gg
-validation was unavailable.
+session and inspect the public page. If both paths fail, state that the important
+light.gg corroboration was unavailable, but do not replace missing analysis with
+an unsupported verdict.
 
 ## Common Assessment Errors
 
@@ -165,4 +206,7 @@ validation was unavailable.
 - Treating a "god roll" or "best build" title as a verdict instead of a lead
 - Calling a niche or fun roll S-tier without a current role
 - Treating light.gg popularity as an objective ranking
+- Repeating a light.gg recommendation without explaining current mechanics,
+  perk interaction, build fit, and tradeoffs
+- Looking at popularity before forming an independent provisional grade
 - Assuming every random drop has the same number of hidden options

@@ -40,5 +40,7 @@ deleting armor in `actions.local.yaml`, not here.
 ## Sources and Presentation
 
 Say how much explanation you want and whether external video links are useful.
-The default workflow uses exact-hash light.gg pages. Parse Light remains disabled
-unless you explicitly opt in and configure `PARSE_API_KEY`.
+The default workflow first performs an independent sandbox, perk-synergy,
+build-fit, and player-fit analysis, then uses exact-hash light.gg as an important
+corroborating signal. Parse Light remains disabled unless you explicitly opt in
+and configure `PARSE_API_KEY`.

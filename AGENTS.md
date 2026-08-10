@@ -59,6 +59,14 @@ system permission, or choices that cannot be inferred safely.
   cannot be proved complete.
 - Use the exact item hash/version when opening light.gg. Same-name revisions can
   have different perk pools.
+- Before consulting popularity or theorycrafter picks, independently analyze the
+  current archetype and role, each perk's mechanics and uptime, all selectable
+  perk combinations, whole-roll synergy, build fit, input method, and tradeoffs.
+  Assign a provisional grade that can be defended without external roll labels.
+- Treat exact-hash light.gg as an important independent signal after that pass,
+  not a last resort and not the verdict. Reconcile disagreements by revisiting
+  gameplay mechanics; never replace the explanation with popularity or a pick
+  icon.
 - Treat a source titled "god roll" or "best build" as a discovery lead. Its roll
   may be interesting and worth evaluating, but the title is not proof that it is
   current, S-tier, or 5/5. Confirm Monument coverage and the exact item hash,
@@ -129,3 +137,5 @@ system permission, or choices that cannot be inferred safely.
 
 Popularity is evidence of use, not proof of quality. If light.gg returns HTTP
 402, use a rendered browser session; public item pages do not require sign-in.
+The player-facing reason should lead with mechanics, synergy, and fit. Mention
+light.gg only where its agreement or disagreement materially informs confidence.

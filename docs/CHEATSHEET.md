@@ -33,10 +33,12 @@ python3 scripts/inspect_rolls.py all --location all --search "Prosecutor"
 
 1. Load preferences and fetch fresh inventory/equipment/postmaster data.
 2. Inspect every `ItemReusablePlugs` (`310`) selectable option.
-3. Validate every rated weapon by exact hash and current sources.
-4. Grade the requested mode using the configured input and priorities.
-5. Report, lock, and move only at configured thresholds.
-6. Verify exact IDs, locations, and lock states.
+3. Independently analyze current mechanics, every combination, synergy, and fit.
+4. Assign a provisional grade using the configured input and priorities.
+5. Corroborate keepers and uncertain calls with exact-hash light.gg.
+6. Reconcile disagreement through gameplay analysis, not popularity alone.
+7. Report, lock, and move only at configured thresholds.
+8. Verify exact IDs, locations, and lock states.
 
 ```text
 5/5       -> explain all five dimensions; lock only when permitted

@@ -20,14 +20,17 @@ python3 scripts/inspect_rolls.py hunter --location postmaster
 
 Then:
 
-1. Evaluate all hidden combinations for both PvP and PvE when requested.
-2. Check every rated weapon's exact light.gg page.
-3. Apply the active preferences' report and keep expectations.
-4. Lock only the scores permitted by the action policy and current request.
-5. Pull qualifying postmaster items to the character and transfer them to vault
+1. Independently evaluate all hidden combinations for both PvP and PvE when
+   requested, including mechanics, synergy, build fit, and player fit.
+2. Assign provisional grades before looking at popularity.
+3. Check exact-hash light.gg for every provisional keeper plus uncertain or
+   surprising rejection, then reconcile disagreements through gameplay analysis.
+4. Apply the active preferences' report and keep expectations.
+5. Lock only the scores permitted by the action policy and current request.
+6. Pull qualifying postmaster items to the character and transfer them to vault
    only when the movement policy permits it.
-6. Transfer qualifying on-character items directly to vault when permitted.
-7. Verify exact IDs, lock states, final locations, and restored shuttle items.
+7. Transfer qualifying on-character items directly to vault when permitted.
+8. Verify exact IDs, lock states, final locations, and restored shuttle items.
 
 If the user explicitly says `4+ move to vault`, move both 5/5 and 4/5 keepers,
 but preserve the action policy's independent lock thresholds unless explicitly

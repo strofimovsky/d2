@@ -1,6 +1,6 @@
 ---
 name: destiny-rolls
-description: Assess Destiny 2 weapon rolls, postmaster drops, vault cleanup candidates, and keep/shred decisions using the authenticated local `destiny` CLI, complete Bungie ItemReusablePlugs data, the current manifest, and exact-hash light.gg data. Use for PvP or PvE rolls, god rolls, DIM-style keep decisions, postmaster triage, inventory cleanup, locking or moving drops, Bungie API inventory access, dcli manifest issues, and persistent Destiny CLI authentication.
+description: Assess Destiny 2 weapon rolls, postmaster drops, vault cleanup candidates, and keep/shred decisions through independent sandbox, perk-synergy, build-fit, and player-fit analysis, corroborated by complete Bungie ItemReusablePlugs data, the current manifest, and exact-hash light.gg evidence. Use for PvP or PvE rolls, god rolls, DIM-style keep decisions, postmaster triage, inventory cleanup, locking or moving drops, Bungie API inventory access, dcli manifest issues, and persistent Destiny CLI authentication.
 ---
 
 # Destiny Rolls
@@ -80,7 +80,34 @@ For each instance:
 6. Refuse final assessment if `ItemReusablePlugs`, a required random-roll column,
    option counts, or masterwork direction cannot be established.
 
-## Use Current Roll Evidence
+## Analyze the Roll Before Popularity
+
+Do not outsource the recommendation to light.gg, a wishlist, a perk icon, or a
+community label. Before viewing popularity or theorycrafter picks, form a
+provisional assessment from current Monument mechanics:
+
+1. Establish the weapon's frame, archetype, RPM, damage type, stat baseline,
+   and realistic current role. A good roll on an irrelevant archetype is not
+   automatically S-tier.
+2. Explain what every relevant selectable perk does now: trigger, benefit,
+   duration, likely uptime, dependencies, and cost. Distinguish neutral effects
+   from kill, reload, swap, low-ammo, or ability setup.
+3. Optimize all selectable combinations. Analyze how the two traits reinforce,
+   overlap with, or work against each other; then account for how the support
+   columns and masterwork enable range, consistency, handling, recoil, ammo,
+   charge time, or damage.
+4. Test the combination against the requested build, subclass verbs, Exotic,
+   activity, team role, and current artifact when relevant. Do not count a
+   redundant elemental verb as synergy merely because its element matches.
+5. Apply the player's input method, ease-of-use, forgiveness, setup tolerance,
+   and other active preferences.
+6. Name the meaningful tradeoff and the strongest alternative combination on
+   that weapon or in that role.
+
+Assign a provisional five-part grade only after this pass. The final rationale
+must stand on these mechanics even if external popularity data vanished.
+
+## Corroborate with Current Evidence
 
 Use this authority order:
 
@@ -90,17 +117,29 @@ Use this authority order:
 4. Exact-hash light.gg page for theorycrafter and popularity context.
 5. Monument-era D2Foundry, Data Compendium, Aegis, and current testing.
 
-Open every rated weapon's exact page:
+light.gg is an important independent signal, not a last resort and not the
+decision-maker. After the provisional analysis, open the exact page:
 
 ```text
 https://www.light.gg/db/items/ITEM_HASH/
 ```
 
+For a named weapon or small assessment, check every rated weapon. For a large
+cleanup, check every provisional keeper plus uncertain or surprising rejections.
 Record mode-specific theorycrafter picks, popular combinations and percentages,
-individual perk/masterwork popularity, and sample size when shown. Confirm the
+individual perk/masterwork popularity, and sample size when useful. Confirm the
 page is the exact Monument revision. Direct retrieval can return HTTP 402; use a
 rendered Browser/Chrome session in that case. Public roll data does not require
 light.gg sign-in.
+
+Reconcile light.gg with the provisional grade. Agreement raises confidence and
+can reveal an overlooked combination. Disagreement requires another mechanics
+and build-fit pass; it does not require conformity. Consider availability,
+curated rolls, mixed modes, novelty, stale populations, and sample size. Change
+the grade only when the re-examination yields a gameplay reason, and state that
+reason instead of saying only that light.gg prefers a perk. Do not lead the
+answer with popularity or mention light.gg when it adds nothing useful to the
+player-facing explanation.
 
 The third-party Parse Light API is optional. Use it only when the active
 preference prose opts in and `PARSE_API_KEY` exists. Treat its structured
@@ -109,8 +148,9 @@ light.gg database. It does not currently separate popular trait combinations
 into PvP and PvE, so it cannot replace the rendered exact-hash page and current
 mode-specific evaluation.
 
-Popularity is supporting evidence, not proof. State when light.gg validation is
-unavailable and never award 5/5 from popularity alone.
+Popularity is important evidence of actual use, not proof of optimality. State
+when required light.gg corroboration was unavailable and never award 5/5 from
+popularity alone.
 
 Treat a source labeled "god roll" or "best build" as a discovery lead. The roll
 may be interesting and worth evaluating, but the label is not a grade. Verify
@@ -139,7 +179,7 @@ Use these formats:
 ```text
 S-tier 5/5 PvP - WEAPON
 Best selectable roll: BARREL / MAG / TRAIT 1 / TRAIT 2 / MASTERWORK
-Why: concise reason covering the use case and all five dimensions.
+Why: role; perk interaction and uptime; support columns/MW; build and player fit.
 Locked: verified true | not changed by policy
 ```
 
@@ -152,7 +192,8 @@ Locked: verified true | false | not changed by policy
 
 Do not call a strong trait pair a complete god roll. Follow the reporting
 threshold described in preferences, unless the current request asks for broader
-detail.
+detail. A valid explanation must answer why this combination works in play; a
+light.gg rank, popularity percentage, or wishlist match is never the explanation.
 
 ## Apply Inventory Actions Safely
 

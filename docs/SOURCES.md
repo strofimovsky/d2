@@ -18,6 +18,11 @@ Source acceptance rule:
 
 ## Authority Order
 
+This order describes which source proves each kind of fact; it is not permission
+to delegate judgment to the first site with a roll label. Roll recommendations
+start with an independent mechanics, synergy, build-fit, and player-fit analysis.
+External recommendation data then tests that conclusion.
+
 ### 1. Fresh Bungie Profile
 
 Use for:
@@ -72,6 +77,12 @@ Use for:
 - Popular trait combinations and percentages
 - Popular individual perks and masterworks
 - Sample size and version context
+
+This is an important independent signal, not a last-resort lookup. Consult it
+after forming a provisional grade so it can corroborate the analysis or reveal a
+combination worth reconsidering without anchoring the initial reasoning. When it
+disagrees, revisit current mechanics and build fit. Change the verdict only for
+the gameplay reason uncovered by that review, not because a perk is more popular.
 
 Direct automation often returns HTTP 402, while the same public page works in a
 normal rendered Chrome session without light.gg sign-in. Browser inspection is
@@ -134,6 +145,7 @@ Monument-era, not merely recent within an earlier expansion year.
 
 - Bungie profile/manifest proves what the item is and what it can select.
 - Official docs prove current system rules.
-- light.gg and community data help judge desirability.
+- Independent analysis establishes role, perk synergy, build fit, and player fit.
+- light.gg is an important corroborating and disagreement signal for desirability.
 - Popularity never proves a strict 5/5.
 - Any current-meta statement should carry an as-of date and be rechecked later.
