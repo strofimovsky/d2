@@ -137,6 +137,7 @@ July 2026 version overwrote those public fields after login; see
 destiny auth status --json
 destiny auth refresh --json
 destiny inventory hunter --location postmaster --limit 10
+destiny craftables all --json
 python3 scripts/inspect_rolls.py hunter --location postmaster
 ```
 

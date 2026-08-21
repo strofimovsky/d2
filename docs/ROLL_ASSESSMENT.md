@@ -76,6 +76,56 @@ Only then assign the provisional five-part grade. A strong explanation names the
 role, the trait interaction and uptime, the contribution of support columns and
 masterwork, and the fit for this player or build.
 
+## Cleanup Coverage Proof
+
+For a keep/delete or DIM-junk pass, grading each copy independently is not
+enough. Prove that every rejected copy's useful function survives elsewhere:
+
+1. Enumerate every selectable trait pair and its best support-column/masterwork
+   package on the candidate.
+2. Group meaningful combinations by gameplay role, such as neutral PvP
+   consistency, kill chaining, super counter, ammo economy, sustained damage,
+   add clear, subclass/ability engine, survivability, champion control, or team
+   support.
+3. Compare each role with an exact owned retained instance. The replacement must
+   have equal or better practical uptime, setup burden, relevant stats, support
+   columns, and masterwork direction for this player. Same frame, element,
+   weapon type, or upgrade eligibility alone is not coverage.
+4. Apply duplicate limits only after selecting the best representative for each
+   role. Never keep the top N scalar scores first and assume all other roles are
+   redundant.
+5. When coverage crosses weapon names, state the candidate role, replacement
+   weapon, replacement selectable combination, and why its mechanics are equal
+   or better. If that proof cannot be written, remove the item from the safe
+   deletion list.
+
+Treat fixed-roll Exotics as manual review. Collections recovery proves
+recoverability, not low usage; vault location is not usage telemetry. Do not add
+an Exotic to a safe-delete or DIM-junk list solely because it can be reacquired.
+
+## Unlocked Craftable Cleanup
+
+Apply this shortcut only when the active preference file says that an unlocked
+recipe makes ordinary random drops redundant:
+
+1. Pull fresh Bungie `Craftables` profile data (component `1300`) in the same
+   audit as fresh inventory data.
+2. Treat a recipe as unlocked only when its craftable state is visible and has
+   no failed requirement indexes on at least one character.
+3. Resolve the recipe definition's `crafting.outputItemHash`, then match that
+   exact output weapon hash to owned instances.
+4. Preserve every shaped/crafted instance. An owned item's crafted state comes
+   from Bungie's `ItemState.Crafted` bit.
+5. Treat ordinary non-crafted instances of that exact hash as redundant without
+   grading their random rolls, because the player can reproduce any desired
+   combination through crafting.
+6. Keep same-name Adept, Holofoil, curated, or other revisions out of the
+   shortcut unless their exact hash is itself returned as an unlocked recipe.
+
+General manifest craftability is not enough: the player must have completed the
+recipe. This deterministic preference rule does not need light.gg roll
+corroboration, but normal deletion and DIM-tag safety still applies.
+
 ## Strict Five-Part Grade
 
 The prerequisite is that the weapon and archetype have a real current use case.
@@ -210,3 +260,7 @@ an unsupported verdict.
   perk interaction, build fit, and tradeoffs
 - Looking at popularity before forming an independent provisional grade
 - Assuming every random drop has the same number of hidden options
+- Treating the highest few scalar-scored rolls as proof that every distinct role
+  is covered
+- Calling a same-frame or tier-capable weapon a replacement without naming an
+  owned combination that covers the candidate's actual function

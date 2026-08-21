@@ -156,6 +156,35 @@ Treat a source labeled "god roll" or "best build" as a discovery lead. The roll
 may be interesting and worth evaluating, but the label is not a grade. Verify
 the exact Monument item hash and assess all five dimensions before deciding.
 
+## Prove Coverage Before Cleanup
+
+For vault cleanup, DIM junk, or keep/shred work, enumerate all selectable
+combinations on every candidate and group useful combinations by gameplay role.
+Select the best retained representative for each role before applying any
+per-weapon duplicate limit. Never retain the top N scalar scores and infer that
+the remaining copies are redundant.
+
+A replacement must be an exact owned instance whose selectable combination
+covers the same function with equal or better practical uptime, setup burden,
+relevant stats, support columns, and masterwork direction for the active player
+profile. Matching type, frame, element, or tier eligibility is not sufficient.
+Cross-name cleanup reasons must name the role, replacement weapon, replacement
+combination, and why it is equal or better. If any useful candidate role lacks
+that proof, exclude the item from the safe deletion/DIM list.
+
+Collections recovery proves only that a fixed-roll Exotic is recoverable. It
+does not prove rare use. Keep such Exotics in manual review unless the player
+has confirmed the usage assumption for that item.
+
+When the active preference says unlocked crafting supersedes ordinary drops,
+request Bungie's fresh `Craftables` component (`1300`). A recipe is unlocked
+only when its craftable state is visible and has no failed requirements on at
+least one character. Resolve the recipe definition's `crafting.outputItemHash`,
+preserve crafted instances, and treat only non-crafted instances of that exact
+output hash as redundant without roll grading. Do not fold Adept, Holofoil,
+curated, or other same-name hashes into the rule. General manifest craftability
+or ownership of a shaped copy is not proof that the current recipe is unlocked.
+
 ## Grade Five Dimensions
 
 First require a real current role for the weapon and archetype. Then grade:

@@ -121,6 +121,26 @@ A one-option entry is different from a missing entry:
 - Explicit entry with one enabled option: complete, with one choice.
 - No entry for a required random-roll column: incomplete for this workflow.
 
+## Craftables Component 1300
+
+`Craftables` is Bungie's component type `1300`. It is returned under
+`Response.characterCraftables.data[CHARACTER_ID].craftables`, keyed by a
+crafting-recipe `DestinyInventoryItemDefinition` hash.
+
+For each recipe state:
+
+- `visible: true` means the recipe is visible to that character.
+- An empty `failedRequirementIndexes` array means its crafting requirements are
+  met.
+- A recipe is usable account-wide for cleanup purposes when at least one
+  character reports it visible with no failed requirements.
+
+Use this live component to prove that the player can craft a weapon. Resolve the
+recipe definition's `crafting.outputItemHash` to obtain the exact weapon hash
+that the recipe creates, then join that output hash to owned inventory. The
+manifest can describe a weapon as craftable, but it cannot prove that this
+account has unlocked the pattern. Same-name revisions are not interchangeable.
+
 ## Lost Items Postmaster Bucket
 
 The Postmaster is represented as a character inventory bucket whose manifest

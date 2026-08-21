@@ -13,6 +13,8 @@ Ask when the current request does not make those choices clear.
 Tell me whether you want only perfect rolls, useful near-misses, unusual build
 rolls, or broad keep suggestions. Describe what "good" means to you and whether
 masterwork direction, current upgrade tier, origin traits, or ease of use matter.
+Also say whether unlocking a weapon's exact crafting recipe makes every
+ordinary non-crafted copy automatically redundant for cleanup.
 
 ## PvP
 

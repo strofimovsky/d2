@@ -63,6 +63,21 @@ For each exact copy:
 4. Identify redundancy only after considering alternate modes/build roles.
 5. Pull a fresh profile again before locking, moving, or deleting.
 
+## Remove Non-Crafted Copies Of Unlocked Recipes
+
+Use this only when enabled by the active player preferences:
+
+```bash
+destiny craftables all --json
+destiny inventory all --kind weapon --json
+```
+
+Join each unlocked recipe to owned weapons by exact item hash. Preserve shaped
+instances and exclude same-name variants with different hashes. Every ordinary
+non-crafted exact-hash match is a cleanup candidate regardless of roll. Record
+its location and instance ID for DIM or manual deletion, then verify any tag or
+inventory mutation separately.
+
 ## Find a Weapon Account-Wide
 
 ```bash

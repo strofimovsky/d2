@@ -40,6 +40,10 @@ python3 scripts/inspect_rolls.py all --location all --search "Prosecutor"
 7. Report, lock, and move only at configured thresholds.
 8. Verify exact IDs, locations, and lock states.
 
+When personal preferences make unlocked recipes supersede ordinary drops, use
+`destiny craftables all --json` and match exact item hashes. Preserve shaped
+copies and separate same-name Adept or other revisions.
+
 ```text
 5/5       -> explain all five dimensions; lock only when permitted
 4/5       -> identify one miss; use the separate 4/5 lock setting

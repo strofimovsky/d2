@@ -39,6 +39,7 @@ INVENTORY_COMPONENT_TYPES = (
     ("ItemStats", 304),
     ("ItemSockets", 305),
 )
+CRAFTABLES_COMPONENT_TYPES = (("Craftables", 1300),)
 
 # DestinyInventoryBucketDefinition hashes; see references/bungie-data.md.
 POSTMASTER_BUCKET = 215593132  # Lost Items
@@ -263,17 +264,20 @@ def lookup_definition(cur, table, item_hash):
     return json.loads(row[0]) if row else None
 
 
-def profile_components():
-    return ",".join(str(value) for _, value in INVENTORY_COMPONENT_TYPES)
+def profile_components(component_types=INVENTORY_COMPONENT_TYPES):
+    return ",".join(str(value) for _, value in component_types)
 
 
-def fetch_profile():
+def fetch_profile(component_types=INVENTORY_COMPONENT_TYPES):
     cfg = load_config()
     membership_type = cfg.get("membership_type")
     membership_id = cfg.get("membership_id")
     if not membership_type or not membership_id:
         raise DestinyError("Missing membership_type or membership_id in config.")
-    return api_get(f"/Destiny2/{membership_type}/Profile/{membership_id}/", {"components": profile_components()})
+    return api_get(
+        f"/Destiny2/{membership_type}/Profile/{membership_id}/",
+        {"components": profile_components(component_types)},
+    )
 
 
 def character_filter(cfg, selected):
@@ -300,6 +304,65 @@ def load_inventory(selected="all"):
         return enrich_items(cfg, cur, profile, selected_ids)
     finally:
         conn.close()
+
+
+def load_craftables(selected="all"):
+    cfg = load_config()
+    path = manifest_path()
+    if not path.exists():
+        raise DestinyError(f"Manifest missing: {path}. Install/run dclim or set DESTINY_MANIFEST.")
+    profile = fetch_profile(CRAFTABLES_COMPONENT_TYPES).get("Response", {})
+    selected_ids = character_filter(cfg, selected)
+    character_data = profile.get("characterCraftables", {}).get("data", {})
+    combined = {}
+
+    for character_id in selected_ids:
+        craftables = character_data.get(character_id, {}).get("craftables", {})
+        for recipe_hash, state in craftables.items():
+            recipe_hash = int(recipe_hash)
+            row = combined.setdefault(
+                recipe_hash,
+                {
+                    "recipeHash": recipe_hash,
+                    "visible": False,
+                    "unlocked": False,
+                    "failedRequirementIndexes": set(),
+                    "characterIds": set(),
+                },
+            )
+            failed = state.get("failedRequirementIndexes", [])
+            row["visible"] = row["visible"] or bool(state.get("visible"))
+            row["unlocked"] = row["unlocked"] or (bool(state.get("visible")) and not failed)
+            row["failedRequirementIndexes"].update(int(value) for value in failed)
+            row["characterIds"].add(character_id)
+
+    conn = sqlite3.connect(path)
+    cur = conn.cursor()
+    try:
+        rows = []
+        for recipe_hash, state in combined.items():
+            recipe_definition = lookup_definition(cur, "DestinyInventoryItemDefinition", recipe_hash)
+            if not recipe_definition:
+                continue
+            item_hash = recipe_definition.get("crafting", {}).get("outputItemHash", recipe_hash)
+            definition = lookup_definition(cur, "DestinyInventoryItemDefinition", item_hash) or recipe_definition
+            rows.append(
+                {
+                    "name": definition.get("displayProperties", {}).get("name", "Unknown"),
+                    "type": definition.get("itemTypeDisplayName", ""),
+                    "tier": definition.get("inventory", {}).get("tierTypeName", "Common"),
+                    "recipeHash": recipe_hash,
+                    "itemHash": item_hash,
+                    "visible": state["visible"],
+                    "unlocked": state["unlocked"],
+                    "failedRequirementIndexes": sorted(state["failedRequirementIndexes"]),
+                    "characters": sorted(cfg.get("characters", {}).get(cid, cid) for cid in state["characterIds"]),
+                }
+            )
+    finally:
+        conn.close()
+
+    return sorted(rows, key=lambda row: (row["name"].lower(), row["itemHash"]))
 
 
 def item_sources(profile, selected_ids):
@@ -533,6 +596,24 @@ def cmd_inventory(args):
     print_table(rows[: args.limit] if args.limit else rows)
 
 
+def cmd_craftables(args):
+    rows = load_craftables(args.character)
+    if not args.include_locked:
+        rows = [row for row in rows if row["unlocked"]]
+    if args.search:
+        needle = args.search.lower()
+        rows = [row for row in rows if needle in row["name"].lower() or needle in row["type"].lower()]
+    if args.json:
+        print(json.dumps(rows, indent=2, sort_keys=True))
+        return
+    if not rows:
+        print("No matching craftable recipes found.")
+        return
+    for row in rows:
+        status = "unlocked" if row["unlocked"] else "locked"
+        print(f"{row['name']} [{row['type']}] hash={row['itemHash']} {status}")
+
+
 def cmd_rolls(args):
     rows = load_inventory(args.character)
     if args.postmaster:
@@ -609,6 +690,13 @@ def build_parser():
     p.add_argument("--limit", type=int)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_inventory)
+
+    p = sub.add_parser("craftables", help="List crafting recipes unlocked on the selected account or character")
+    p.add_argument("character", nargs="?", default="all", choices=["all", "hunter", "titan", "warlock"])
+    p.add_argument("--include-locked", action="store_true", help="Include visible recipes with unmet requirements")
+    p.add_argument("--search")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_craftables)
 
     p = sub.add_parser("rolls")
     p.add_argument("character", nargs="?", default="all", choices=["all", "hunter", "titan", "warlock"])
