@@ -1,5 +1,19 @@
 # Destiny 2 Agent Instructions
 
+## Non-Negotiable Perk-Combination Rule
+
+- For every owned random-roll weapon assessment, enumerate and evaluate the
+  complete Cartesian product of all selectable barrel/string,
+  magazine/battery/fletching, trait 1, and trait 2 options returned by Bungie's
+  `ItemReusablePlugs` component (`310`), together with the masterwork. This rule
+  applies even when the user names one perk pair or the currently selected
+  perks appear conclusive.
+- Checking each perk column separately is not sufficient. Choose the best valid
+  whole-roll combination for every requested PvP/PvE role, and base grading,
+  comparison, locking, movement, and cleanup decisions on that optimum.
+- If any random-roll column or its cross-column combinations cannot be proved
+  complete, refuse the assessment and do not mutate the item.
+
 ## Required Reading
 
 Before any Destiny task:
